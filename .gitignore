@@ -1,0 +1,49 @@
+# Environment variables (包含敏感信息)
+.env
+backend/.env
+
+# SQLite database
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Download directory (根据项目需要可能需要忽略)
+download/
+
+# Frontend build
+frontend/dist/
+frontend/dist-ssr/
+frontend/node_modules/
+frontend/.local/
+
+# Trellis workflow
+.claude/
+.trellis/
+AGENTS.md

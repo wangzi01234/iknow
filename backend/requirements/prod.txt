@@ -1,0 +1,5 @@
+# Production requirements
+-r base.txt
+
+# Production monitoring
+prometheus-client>=0.17.0
