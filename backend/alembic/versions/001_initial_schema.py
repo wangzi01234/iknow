@@ -98,7 +98,7 @@ def upgrade() -> None:
             commit_hash       VARCHAR(50),
             created_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
             updated_at        TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-            CONSTRAINT chk_github_tasks_repo_url_valid CHECK (repo_url ~ '^https://github\.com/[^/]+/[^/]+$')
+            CONSTRAINT chk_github_tasks_repo_url_valid CHECK (repo_url ~ '^https://github\\.com/[^/]+/[^/]+$')
         )
     """)
 

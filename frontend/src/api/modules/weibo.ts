@@ -4,13 +4,9 @@ import type { WeiboTask, GitHubDirectory, DirectoryContent, FileContent } from '
 const WEIBO_API = '/weibo'
 
 export const weiboApi = {
-  // Fetch Weibo posts
+  // Fetch Weibo posts - simplified version (only requires user_id)
   fetchPosts: async (params: {
     user_id: string
-    user_name: string
-    start_date?: string
-    end_date?: string
-    post_types?: string[]
   }) => {
     const response = await apiClient.post<{ task_id: string }>(`${WEIBO_API}/fetch`, params)
     return response.data

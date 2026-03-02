@@ -193,20 +193,59 @@ class WeiboPostType(str, Enum):
     ARTICLE = "article"
 
 
+class MblogType(str, Enum):
+    """微博类型枚举"""
+    ORIGINAL = "original"  # 原创微博
+    RETWEET = "retweet"   # 转发微博
+    COMMENT = "comment"    # 评论（如有）
+
+
+class WeiboUser(BaseModel):
+    """微博用户信息"""
+    id: Optional[int] = None
+    user_id: str
+    screen_name: str
+    description: Optional[str] = None
+    followers_count: int = 0
+    following_count: int = 0
+    friends_count: int = 0
+    statuses_count: int = 0
+    verified: bool = False
+    verified_reason: Optional[str] = None
+    avatar_url: Optional[str] = None
+    avatar_large_url: Optional[str] = None
+    avatar_hd_url: Optional[str] = None
+    gender: Optional[str] = None
+    province: Optional[str] = None
+    city: Optional[str] = None
+    location: Optional[str] = None
+    url: Optional[str] = None
+    profile_url: Optional[str] = None
+    user_type: Optional[str] = None
+    mbtype: int = 0
+    rank: int = 0
+    raw_user_data: Optional[dict] = None
+    first_seen_at: Optional[datetime] = None
+    last_seen_at: Optional[datetime] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+
+    class Config:
+        from_attributes = True
+
+
 class WeiboTask(BaseModel):
-    """微博任务详情"""
+    """微博任务详情（简化版）"""
+    id: Optional[int] = None
     task_id: str
     user_id: str
-    user_name: str
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
-    post_types: list[str] = []
-    local_dir: str = "weibo"
-    local_path: Optional[str] = None
+    status: TaskStatus = TaskStatus.PENDING
+    message: str = ""
+    error: Optional[str] = None
     posts_fetched: int = 0
-    posts_filtered: int = 0
-    markdown_files: int = 0
-    weibo_token: Optional[str] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+    completed_at: Optional[datetime] = None
 
     class Config:
         from_attributes = True
@@ -214,13 +253,16 @@ class WeiboTask(BaseModel):
 
 class WeiboPost(BaseModel):
     """微博博文数据"""
-    post_id: str
+    id: Optional[int] = None
     task_id: str
+    weibo_post_id: str  # 微博原始ID
     user_id: str
-    user_name: str
-    text: Optional[str] = None
+    user_name: str = ""  # 发布者昵称，表 weibo_posts 必填
+    text: Optional[str] = None  # 正文，仅在一次请求获取全文后填充；列表接口只提供 short_content
+    short_content: Optional[str] = None  # 预览内容，列表接口即有此数据
     post_type: WeiboPostType = WeiboPostType.TEXT
-    created_at: str
+    mblog_type: MblogType = MblogType.ORIGINAL
+    created_at: Optional[datetime] = None  # 微博发布时间（来自 API）；无则为 None，爬取时间见 imported_at
     source: Optional[str] = None
     images: list[str] = []
     videos: list[str] = []
@@ -228,17 +270,31 @@ class WeiboPost(BaseModel):
     comments: int = 0
     reposts: int = 0
     url: Optional[str] = None
+    pic_ids: list[str] = []
+    pic_urls: Optional[dict] = None
+    video_url: Optional[str] = None
+    retweeted_status: Optional[dict] = None
+    is_full_content_fetched: bool = False  # 是否已获取全文
+    is_valuable: bool = False  # 是否标记为有价值
+    valuable_reason: Optional[str] = None  # 标记有价值的原因
+    valuable_at: Optional[datetime] = None  # 标记有价值的时间
+    page_info: Optional[dict] = None
+    is_deleted: bool = False
+    imported_at: Optional[datetime] = None
 
     class Config:
         from_attributes = True
 
 
 class CreateWeiboTaskRequest(BaseModel):
-    """创建微博任务请求"""
+    """创建微博任务请求（简化版）"""
     user_id: str
-    user_name: str
-    start_date: Optional[str] = None
-    end_date: Optional[str] = None
-    post_types: list[str] = []
-    local_dir: str = "weibo"
-    weibo_token: Optional[str] = None
+
+
+class GetWeiboPostsRequest(BaseModel):
+    """获取微博列表请求"""
+    user_id: Optional[str] = None
+    limit: int = 50
+    offset: int = 0
+    is_valuable: Optional[bool] = None
+    is_full_content_fetched: Optional[bool] = None

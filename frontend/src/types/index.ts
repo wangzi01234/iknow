@@ -47,16 +47,10 @@ export interface DirectoryContent {
 export interface WeiboTask {
   id: string
   user_id: string
-  user_name: string
-  start_date: string
-  end_date: string
-  post_types: string[]
   status: 'pending' | 'running' | 'completed' | 'failed'
   message: string
   created_at: string
   posts_fetched: number
-  posts_filtered: number
-  markdown_files: number
 }
 
 export interface FileContent {
